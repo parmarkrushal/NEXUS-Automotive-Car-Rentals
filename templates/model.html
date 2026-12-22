@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ car.Car_Name }}{% endblock %}
+{% block main_class %}full{% endblock %}
+{% block content %}
+<section class="chapter" data-chapter data-entry="true" data-free="true" id="model-detail" data-rate="{{ car.Daily_Rate }}" style="height: 100vh;">
+<div class="stage solo">
+  {% if spec %}
+    <div class="watermark enter">{{ spec.brand }}</div>
+    <model-viewer id="mv"
+      data-src="{{ url_for('static', filename='models/' ~ spec.file) }}"
+      poster="{{ poster or '' }}"
+      camera-orbit="-35deg 78deg 100%"
+      min-camera-orbit="auto auto 60%"
+      max-camera-orbit="auto auto 180%"
+      field-of-view="30deg"
+      camera-controls disable-zoom disable-pan
+      interaction-prompt="auto"
+      shadow-intensity="1" shadow-softness="0.8"
+      environment-image="neutral" exposure="1.05"
+      alt="{{ car.Car_Name }} 3D model"
+      loading="eager">
+    </model-viewer>
+  {% else %}
+    <div class="fallback-art">3D model coming soon</div>
+  {% endif %}
+
+  <div class="vignette"></div>
+
+  <a class="back-link" href="{{ url_for('fleet') }}">&larr; All models</a>
+
+  {% if spec %}
+  <div class="angle-bar">
+    <button class="on" data-orbit="-35deg 78deg 100%">Front 3/4</button>
+    <button data-orbit="-90deg 84deg 100%">Side</button>
+    <button data-orbit="-150deg 80deg 100%">Rear 3/4</button>
+    <button data-orbit="-180deg 60deg 110%">Rear</button>
+    <button data-orbit="0deg 8deg 130%">Top</button>
+  </div>
+  {% endif %}
+
+  <div class="stage-ui">
+    <div class="model-title">
+      <p class="label enter" style="--d:.9s">{{ spec.brand if spec else 'NEXUS' }} &middot; {{ car.Category }}</p>
+      <h2 data-split>{{ car.Car_Name }}</h2>
+    </div>
+
+    {% if spec %}
+    <div class="spec-col right">
+      <div class="spec enter" style="--d:1.3s"><span class="k">Speed</span><div class="v">{{ spec.speed }}</div></div>
+      <div class="spec enter" style="--d:1.45s"><span class="k">0-100 km/h</span><div class="v">{{ spec.accel }}</div></div>
+      <div class="spec enter" style="--d:1.6s"><span class="k">Transmission</span><div class="v">{{ spec.transmission }}</div></div>
+    </div>
+    {% endif %}
+
+    <div class="config-bar">
+      <div>
+        <h4>{{ car.Car_Name }}</h4>
+        <p class="desc">{% if spec %}{{ spec.engine }} {{ spec.engine_sub | lower }}, {{ spec.power }}.{% else %}Specifications coming soon.{% endif %} Sample specifications for demo.</p>
+        <a class="more" href="{{ url_for('services') }}">Services included &rarr;</a>
+      </div>
+
+      <div>
+        <h4>Exterior colour <span id="colour-name" class="muted" style="font-family: var(--font-body); font-size: 13px;">{{ colours[0][0] }}</span></h4>
+        <div class="swatches">
+          {% for name, add, hex in colours %}
+          <button class="swatch {{ 'on' if loop.first }}" data-name="{{ name }}" data-add="{{ add }}" data-hex="{{ hex }}" style="background: {{ hex }};" title="{{ name }}{% if add %} (+{{ '₹{:,}'.format(add) }}/day){% endif %}" aria-label="{{ name }}"></button>
+          {% endfor %}
+        </div>
+        <p class="opt-meta">Hover a colour to see its add-on price.</p>
+      </div>
+
+      <div>
+        <h4>Wheels <span id="wheel-name" class="muted" style="font-family: var(--font-body); font-size: 13px;">{{ wheels[0][0] }}</span></h4>
+        <div class="wheel-opts">
+          {% for name, add in wheels %}
+          <button class="wheel-chip {{ 'on' if loop.first }}" data-name="{{ name }}" data-add="{{ add }}">{{ name }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="total-box">
+        <div class="sub">Estimated per day</div>
+        <div class="amt" id="estimate">{{ car.Daily_Rate|inr }}</div>
+        <div class="sub">Includes the selected colour and wheels. Sample pricing.</div>
+        <div class="actions-row">
+          <a class="btn btn-outline-gold" href="{{ url_for('contact') }}">Get a quote</a>
+          <a class="btn btn-gold" href="{{ url_for('book', car_id=car.Car_ID) }}">Book now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/cinematic.js') }}"></script>
+<script src="{{ url_for('static', filename='js/detail.js') }}"></script>
+{% endblock %}

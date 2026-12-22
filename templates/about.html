@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="page-hero reveal">
+  <p class="eyebrow" style="justify-content: center;">About NEXUS</p>
+  <h1>Engineered for <span class="gold-text">the drive.</span></h1>
+  <p>NEXUS was built on one idea: give car lovers easy access to well-kept, showroom-ready cars, with no compromise.</p>
+</section>
+
+<section class="xover" data-xover>
+  <div class="xo-sticky">
+    <div class="xo-photo"><img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1400&q=85" alt="Car showroom"></div>
+    <div class="xo-stack" aria-label="Every car, inspected and ready">
+      <p class="xo-base">Every car. Ready.</p>
+      <p class="xo-top" aria-hidden="true">Every car. Ready.</p>
+    </div>
+    <p class="xo-caption">Scroll to see the photo move through the headline. Each car is inspected, cleaned and prepared before every handover.</p>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/xover.js') }}"></script>
+
+<section class="section">
+  <div class="split reveal">
+    <div>
+      <p class="eyebrow">The NEXUS standard</p>
+      <h2>Zero tolerance for mediocrity.</h2>
+      <p class="muted">Many rental companies hand over cars with warning lights, worn brake pads and cosmetic faults. Every car in our fleet is inspected, cleaned and prepared before each handover.</p>
+      <p class="muted">From a quick city drive to a long weekend trip, our clients get a car that is ready to drive.</p>
+      <div class="stat-row">
+        <div><strong>100%</strong><span>Inspected fleet</span></div>
+        <div><strong>0</strong><span>Third-party brokers</span></div>
+        <div><strong>&lt; 15 min</strong><span>Average handover</span></div>
+      </div>
+    </div>
+    <div class="media"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85" alt="Luxury car detail"></div>
+  </div>
+
+  <div class="features">
+    <div class="card reveal"><div class="num">01</div><h3>Protective finish</h3><p class="muted">Cars are protected with a ceramic coating that keeps the paint clean and glossy.</p></div>
+    <div class="card reveal"><div class="num">02</div><h3>Trained mechanics</h3><p class="muted">Every car is serviced by qualified mechanics using original parts and diagnostic tools.</p></div>
+    <div class="card reveal"><div class="num">03</div><h3>Coordinated handover</h3><p class="muted">We coordinate with your flight or schedule so the car is ready when you arrive.</p></div>
+  </div>
+</section>
+{% endblock %}

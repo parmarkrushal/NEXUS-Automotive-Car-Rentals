@@ -1,0 +1,17 @@
+{% macro car_card(car, has3d=False) -%}
+<article class="card car car-card-3d-tilt reveal">
+  <div class="car-art">
+    {% if car.Image_URL %}<img class="car-photo" src="{{ url_for('static', filename=car.Image_URL) }}" alt="{{ car.Car_Name }}" loading="lazy">{% endif %}
+    <span>{{ car.Brand }}</span>
+    <strong>{{ car.Car_Name }}</strong>
+  </div>
+  <div class="car-body">
+    <p class="label">{{ car.Category }}</p>
+    <p class="price">{{ car.Daily_Rate|inr }} <small>per day</small></p>
+    <div class="car-actions">
+      <a class="btn btn-gold btn-block magnetic" href="{{ url_for('book', car_id=car.Car_ID) }}">Book this car</a>
+      {% if has3d %}<a class="link-3d" href="{{ url_for('model', car_id=car.Car_ID) }}">View in 3D &rarr;</a>{% endif %}
+    </div>
+  </div>
+</article>
+{%- endmacro %}

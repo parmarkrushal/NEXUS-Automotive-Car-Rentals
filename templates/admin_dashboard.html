@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-head reveal">
+  <p class="eyebrow">Control room</p>
+  <h1>Dashboard</h1>
+  <p>{{ today }}. Here is how the fleet is doing.</p>
+</section>
+
+<div class="kpis">
+  <div class="card kpi reveal"><span>Total bookings</span><strong data-count="{{ kpi.total }}">{{ kpi.total }}</strong></div>
+  <div class="card kpi reveal"><span>Cars out today</span><strong data-count="{{ kpi.active }}">{{ kpi.active }}</strong></div>
+  <div class="card kpi reveal"><span>Paid revenue</span><strong>{{ kpi.revenue|inr }}</strong></div>
+  <div class="card kpi reveal"><span>Customers</span><strong data-count="{{ kpi.customers }}">{{ kpi.customers }}</strong></div>
+</div>
+
+<div class="dash-grid">
+  <div class="card panel reveal">
+    <h3>Fleet occupancy, next 14 days</h3>
+    <p class="muted small">Share of active cars booked on each day.</p>
+    <div class="bars">
+      {% for d in days %}
+      <div class="bar" title="{{ d.label }}: {{ d.count }} booked">
+        <b>{{ d.count }}</b>
+        <div class="track"><i style="height: {{ d.pct }}%"></i></div>
+        <small>{{ d.label }}</small>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card panel reveal">
+    <h3>Booking status</h3>
+    <p class="muted small">All bookings by current status.</p>
+    <div class="donut-wrap">
+      <div class="donut" style="background: {{ donut }};"></div>
+      <div class="legend">
+        {% for s in status_list %}
+          <div><i style="background: {{ s.color }};"></i>{{ s.name }} · {{ s.n }} ({{ s.pct }}%)</div>
+        {% else %}
+          <div class="muted">No bookings yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dash-grid">
+  <div class="card panel reveal">
+    <h3>Revenue by car</h3>
+    <p class="muted small">Paid bookings only.</p>
+    <div class="hbar">
+      {% for r in revenue %}
+      <div class="hbar-row">
+        <span>{{ r.Car_Name }}</span>
+        <div class="hbar-track"><div class="hbar-fill" style="width: {{ r.pct }}%;"></div></div>
+        <span class="gold" style="text-align: right;">{{ r.revenue|inr }}</span>
+      </div>
+      {% else %}
+      <p class="muted">No cars yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card panel reveal">
+    <h3>Latest bookings</h3>
+    <p class="muted small">Most recent six.</p>
+    <div class="mini">
+      {% for b in recent %}
+      <div class="mini-row">
+        <div>
+          <strong>{{ b.Customer }}</strong> · {{ b.Car_Name }}<br>
+          <small>{{ b.Start_Date }} → {{ b.End_Date }}</small>
+        </div>
+        <span class="badge s-{{ b.Booking_Status|lower }}">{{ b.Booking_Status }}</span>
+      </div>
+      {% else %}
+      <p class="muted">No bookings yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

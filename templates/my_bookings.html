@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<section class="page-head reveal">
+  <p class="eyebrow">Your trips</p>
+  <h1>My bookings</h1>
+</section>
+
+{% if bookings %}
+<div class="stack">
+  {% for b in bookings %}
+  <article class="card booking reveal">
+    <div>
+      <h3>{{ b.Car_Name }}</h3>
+      <p class="muted">{{ b.Start_Date }} → {{ b.End_Date }}</p>
+      <p class="muted small">{% if b.Delivery_Type == 'delivery' %}Delivery: {{ b.Delivery_Area }}{% else %}Pick up from showroom, SG Highway{% endif %}</p>
+    </div>
+    <div class="amount">{{ b.Total_Amount|inr }}</div>
+    <div class="badges">
+      <span class="badge s-{{ b.Booking_Status|lower }}">{{ b.Booking_Status }}</span>
+      <span class="badge p-{{ (b.Payment_Status or 'pending')|lower }}">Payment: {{ b.Payment_Status or 'Pending' }}</span>
+    </div>
+    <div class="actions">
+      {% if b.Booking_Status != 'Cancelled' and b.Payment_Status != 'Paid' %}
+        <form method="post" action="{{ url_for('pay', booking_id=b.Booking_ID) }}">
+          <button class="btn btn-gold btn-small">Pay now (demo)</button>
+        </form>
+      {% endif %}
+      {% if b.Booking_Status in ['Pending', 'Confirmed'] %}
+        <form method="post" action="{{ url_for('cancel', booking_id=b.Booking_ID) }}" onsubmit="return confirm('Cancel this booking?')">
+          <button class="btn-ghost btn-danger">Cancel</button>
+        </form>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">You have no bookings yet. <a class="gold" href="{{ url_for('fleet') }}">Browse the fleet</a></p>
+{% endif %}
+{% endblock %}

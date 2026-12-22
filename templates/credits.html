@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}3D model credits{% endblock %}
+{% block content %}
+<section class="page-head reveal">
+  <p class="eyebrow">Attribution</p>
+  <h1>3D model <span class="gold-text">credits</span></h1>
+  <p>The 3D models are third-party works, used under their Creative Commons licences. This is a college demo, not affiliated with the brands shown.</p>
+</section>
+
+<div class="card reveal">
+  <div class="credit-row" style="font-family: var(--font-heading); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted);">
+    <span>Model</span><span>Author</span><span>Licence</span><span>Source</span>
+  </div>
+  {% for it in items %}
+  <div class="credit-row">
+    <span>{{ it.credit.title }}</span>
+    <span>{{ it.credit.author }}</span>
+    <span>{{ it.credit.licence }}</span>
+    <a href="{{ it.credit.url }}" target="_blank" rel="noopener noreferrer">{{ it.credit.url }}</a>
+  </div>
+  {% endfor %}
+</div>
+
+<p class="muted small" style="margin-top: 26px;">Licence notes: the models marked NC are for non-commercial use only. Models marked SA must keep the same licence if they are shared or changed. The model viewer component is by Google, Apache 2.0 licence, kept in static/js/vendor.</p>
+{% endblock %}

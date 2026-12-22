@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros.html" import car_card %}
+{% block title %}Fleet{% endblock %}
+{% block content %}
+<section class="page-hero reveal">
+  <p class="eyebrow" style="justify-content: center;">The fleet</p>
+  <h1>Choose your <span class="gold-text">machine</span></h1>
+  <p>Browse by collection, compare daily rates and book in a few clicks.</p>
+</section>
+
+<div class="chips center reveal">
+  <a class="chip {{ 'on' if not cat }}" href="{{ url_for('fleet') }}">All collections</a>
+  {% for c in categories %}
+    <a class="chip {{ 'on' if cat == c.Category }}" href="{{ url_for('fleet', cat=c.Category) }}">{{ c.Category }}</a>
+  {% endfor %}
+</div>
+
+{% if groups %}
+  {% for g in groups %}
+  <section class="collection reveal" style="margin-top: 56px;">
+    <div class="collection-head">
+      <p class="eyebrow" style="margin-bottom: 8px;">Collection</p>
+      <h2>{{ g.name }}</h2>
+    </div>
+    <div class="rail-h section-tight">
+      {% for car in g.cars %}<div>{{ car_card(car, has3d=car.Car_ID in model_ids) }}</div>{% endfor %}
+    </div>
+  </section>
+  {% else %}
+  <p class="muted">No cars in the fleet yet.</p>
+  {% endfor %}
+{% else %}
+  <div class="grid section-tight">
+    {% for car in cars %}{{ car_card(car, has3d=car.Car_ID in model_ids) }}{% else %}<p class="muted">No cars in this collection yet.</p>{% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

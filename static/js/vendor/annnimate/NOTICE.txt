@@ -1,0 +1,2 @@
+text-reveal.js and text-reveal.css come from the Annnimate Starter Pack (free components, per the pack README).
+GSAP, ScrollTrigger and SplitText (static/js/vendor/gsap) are GSAP 3.15.1 (GreenSock standard licence).

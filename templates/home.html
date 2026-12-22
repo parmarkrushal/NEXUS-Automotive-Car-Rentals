@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% from "macros.html" import car_card %}
+{% block title %}Home{% endblock %}
+{% block main_class %}full{% endblock %}
+{% block content %}
+
+{% if chapters %}
+{% set ch = chapters[0] %}
+<section class="chapter" data-chapter data-entry="true" data-free="true" style="height: 100vh;">
+  <div class="stage">
+    <div class="watermark enter">{{ ch.spec.brand }}</div>
+    <model-viewer
+      data-src="{{ url_for('static', filename='models/' ~ ch.spec.file) }}"
+      poster="{{ ch.image or '' }}"
+      camera-orbit="-35deg 78deg 100%"
+      min-camera-orbit="auto auto 60%" max-camera-orbit="auto auto 180%"
+      field-of-view="30deg" camera-controls disable-zoom disable-pan
+      interaction-prompt="none" shadow-intensity="0.9" shadow-softness="0.9"
+      environment-image="neutral" exposure="1.15" tone-mapping="neutral"
+      alt="{{ ch.name }} 3D model" loading="eager">
+    </model-viewer>
+    <div class="vignette"></div>
+    <div class="stage-ui">
+      <div class="model-title">
+        <p class="label enter" style="--d: .2s;">{{ ch.spec.brand }} &middot; {{ ch.spec.engine_sub }}</p>
+  <p class="hero-greet enter" style="--d: .55s;">Good to see you. Welcome to NEXUS.</p>
+        <h2 data-split>Drive the extraordinary.</h2>
+        <div class="enter" style="--d: 1.3s; margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a class="btn btn-gold" href="{{ url_for('model', car_id=ch.id) }}">Configure {{ ch.name }}</a>
+          <a class="btn btn-outline-gold" href="{{ url_for('fleet') }}">Browse the fleet</a>
+        </div>
+      </div>
+      <div class="spec-strip">
+        <div class="enter" style="--d: 1.6s;"><span class="k">Engine</span><div class="v">{{ ch.spec.engine }}<small>{{ ch.spec.engine_sub }}</small></div></div>
+        <div class="enter" style="--d: 1.7s;"><span class="k">Power</span><div class="v">{{ ch.spec.power }}</div></div>
+        <div class="enter" style="--d: 1.8s;"><span class="k">Top speed</span><div class="v">{{ ch.spec.speed }}</div></div>
+        <div class="enter" style="--d: 1.9s;"><span class="k">0-100 km/h</span><div class="v">{{ ch.spec.accel }}</div></div>
+      </div>
+      <div class="scroll-cue">Scroll</div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="car-ring" id="carRing" aria-label="Choose a car">
+  <div class="ring-info">
+    <p class="greet" data-anm-scroll-text-reveal data-anm-type="words" data-anm-start="top 85%">Welcome to <span class="gold-text">NEXUS</span></p>
+    <p class="label slide-l" style="margin-top: 6px;">Choose your car</p>
+    <p class="label" id="ringBrand" style="margin-top: 14px;"></p>
+    <h2 id="ringName"></h2>
+    <p class="ring-price" id="ringPrice"></p>
+    <div class="ring-actions">
+      <a class="btn btn-gold" id="ringCfg" href="#">Configure</a>
+      <a class="btn btn-outline-gold" id="ringBook" href="#">Book now</a>
+    </div>
+  </div>
+
+  <div class="ring-stage">
+    <div class="ring-orbit" id="ringOrbit"></div>
+  </div>
+
+  <div class="ring-specs">
+    <div><span>Engine</span><b id="ringEngine"></b></div>
+    <div><span>Power</span><b id="ringPower"></b></div>
+    <div><span>Top speed</span><b id="ringSpeed"></b></div>
+    <div><span>0-100 km/h</span><b id="ringAccel"></b></div>
+  </div>
+
+  <div class="ring-bar">
+    <button class="arrow" id="ringPrev" type="button" aria-label="Previous car"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3 4.5 7l4 4"/></svg></button>
+    <button class="arrow" id="ringNext" type="button" aria-label="Next car"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3l4 4-4 4"/></svg></button>
+    <div class="ring-tabs" id="ringTabs" role="tablist"></div>
+    <span class="ring-count"><b id="ringNow">01</b> / <span id="ringAll">05</span></span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for _ in range(2) %}{% for b in brands %}<span>{{ b }}</span>{% endfor %}{% endfor %}
+  </div>
+</div>
+
+<section class="strip reveal">
+  <div><strong data-count="{{ fleet_size }}">{{ fleet_size }}</strong><span>Cars in the fleet</span></div>
+  <div><strong>24/7</strong><span>Concierge line</span></div>
+  <div><strong>&lt; 15 min</strong><span>Average handover</span></div>
+  <div><strong>100%</strong><span>Maintained in-house</span></div>
+</section>
+
+<section class="section" style="padding-top: 40px;">
+  <div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap;">
+    <div class="reveal">
+      <p class="eyebrow">The fleet</p>
+      <h2>Drag to explore.</h2>
+    </div>
+    <a class="btn btn-outline-gold reveal" href="{{ url_for('fleet') }}">View all cars</a>
+  </div>
+  <div class="rail-wrap reveal" style="margin-top: 30px;">
+    <div class="rail" data-smooothy>
+      {% for car in rail_cars %}
+      <div>{{ car_card(car, has3d=car.Car_ID in model_ids) }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <p class="eyebrow reveal">Why NEXUS</p>
+  <h2 class="reveal">Built around the drive.</h2>
+  <div class="bento">
+    <div class="card slide-l wide"><div class="num">01</div><h3>Live total before you book</h3><p class="muted">Pick your start and end dates and see the exact amount, with both days counted.</p></div>
+    <div class="card slide-r"><div class="num">02</div><h3>Instant availability</h3><p class="muted">Booked dates are blocked right away, so there are no double bookings.</p></div>
+    <div class="card slide-l"><div class="num">03</div><h3>Cancel and pay in one place</h3><p class="muted">Manage every trip from My bookings. Pay online or cancel when plans change.</p></div>
+    <div class="card slide-r wide"><div class="num">04</div><h3>Concierge when you need it</h3><p class="muted">Jet-side handover, chauffeurs and curated tours, arranged by our team around the clock.</p></div>
+  </div>
+  <p style="margin-top: 26px;"><a class="btn btn-outline-gold" href="{{ url_for('services') }}">See all services</a></p>
+</section>
+{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='js/vendor/annnimate/text-reveal.css') }}">
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/gsap/gsap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vendor/gsap/ScrollTrigger.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vendor/gsap/SplitText.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vendor/annnimate/text-reveal.js') }}"></script>
+<script>
+  window.NEXUS_CINE_KEYS = {{ cine_keys|tojson }};
+  window.NEXUS_RING = {{ ring|tojson }};
+  // Smooth drag rail (Smooothy): snapping, lerp smoothing, runs every frame
+  (function () {
+    const el = document.querySelector('[data-smooothy]');
+    if (!el || !window.Smooothy) return;
+    const slider = new Smooothy(el, { infinite: true, snap: false, lerpFactor: 0.1, dragSensitivity: 0.006 });
+    const frame = () => { slider.update(); requestAnimationFrame(frame); };
+    frame();
+  })();
+</script>
+<script src="{{ url_for('static', filename='js/ring.js') }}"></script>
+<script src="{{ url_for('static', filename='js/cinematic.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<section class="page-head reveal">
+  <p class="eyebrow">Reservations</p>
+  <h1>Bookings</h1>
+  <p>Filter by date to see which cars were out on a given day.</p>
+</section>
+
+<form method="get" class="card filter reveal">
+  <label>Date <input type="date" name="date" value="{{ day }}"></label>
+  <button class="btn btn-gold btn-small">Filter</button>
+  <a class="btn-ghost" href="{{ url_for('admin_bookings') }}">Show all</a>
+</form>
+{% if day %}<p class="muted">Active bookings on {{ day }}.</p>{% endif %}
+
+{% if bookings %}
+<div class="card table-wrap reveal">
+<table>
+  <tr><th>ID</th><th>Customer</th><th>Car</th><th>From</th><th>To</th><th>Amount</th><th>Pickup / delivery</th><th>Status</th><th>Payment</th></tr>
+  {% for b in bookings %}
+  <tr>
+    <td>#{{ b.Booking_ID }}</td>
+    <td>{{ b.Customer }}</td>
+    <td>{{ b.Car_Name }}</td>
+    <td>{{ b.Start_Date }}</td>
+    <td>{{ b.End_Date }}</td>
+    <td>{{ b.Total_Amount|inr }}</td>
+    <td>{% if b.Delivery_Type == 'delivery' %}Delivery: {{ b.Delivery_Area }}{% else %}Showroom{% endif %}</td>
+    <td>
+      <form method="post" action="{{ url_for('update_status', booking_id=b.Booking_ID) }}">
+        <select name="status">
+          {% for s in statuses %}
+          <option value="{{ s }}" {% if s == b.Booking_Status %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-gold btn-small">Save</button>
+      </form>
+    </td>
+    <td><span class="badge p-{{ (b.Payment_Status or 'pending')|lower }}">{{ b.Payment_Status or 'Pending' }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% else %}
+<p class="muted">No bookings found.</p>
+{% endif %}
+{% endblock %}

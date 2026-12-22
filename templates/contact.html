@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="page-hero reveal">
+  <p class="eyebrow" style="justify-content: center;">Direct private channel</p>
+  <h1>Concierge <span class="gold-text">liaison</span></h1>
+  <p>Talk to our team about bookings, private viewings and custom requests. We are available around the clock.</p>
+</section>
+
+<section class="section">
+  <div class="contact">
+    <form method="post" class="card form reveal">
+      <h2 style="font-size: 28px;">Send an inquiry</h2>
+      <div class="grid2">
+        <label>Full name <input name="name" required></label>
+        <label>Phone / WhatsApp <input name="phone" placeholder="10 digits"></label>
+      </div>
+      <div class="grid2">
+        <label>Email <input type="email" name="email"></label>
+        <label>Car of interest
+          <select name="car">
+            <option value="">Not sure yet</option>
+            {% for c in cars %}<option value="{{ c.Car_Name }}">{{ c.Car_Name }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <label>Preferred dates <input name="dates" placeholder="e.g. 20 Dec to 23 Dec"></label>
+      <label>Notes <textarea name="notes" rows="4" placeholder="Anything we should know"></textarea></label>
+      <button class="btn btn-gold btn-block magnetic">Send inquiry</button>
+    </form>
+
+    <div class="info reveal">
+      <div><p class="label">Showroom phone</p><strong>+91 6355260000</strong><p class="muted small">Toll-free worldwide</p></div>
+      <div><p class="label">WhatsApp</p><strong>+91 6355260000</strong><p class="muted small">Flight and delivery coordination</p></div>
+      <div><p class="label">Showroom address</p><strong>NEXUS Showroom, SG Highway, Bodakdev, Ahmedabad 380054</strong><p class="muted small">Open 9 AM to 7 PM, Mon to Sat</p></div>
+      <div><p class="label">Email</p><strong>showroom@nexus-rentals.com</strong><p class="muted small">We reply within 15 minutes during office hours</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

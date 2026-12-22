@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "macros.html" import car_card %}
+{% block title %}Book {{ car.Car_Name }}{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{{ url_for('fleet') }}">Fleet</a> / <a href="{{ url_for('fleet', cat=car.Category) }}">{{ car.Category }}</a> / <span>{{ car.Car_Name }}</span></nav>
+
+<section class="pdp">
+  <div class="pdp-gallery">
+    <div class="thumbs" role="tablist" aria-label="Photos">
+      {% for g in gallery %}
+      <button class="thumb {{ 'on' if loop.first }}" type="button" data-src="{{ g }}" aria-label="Photo {{ loop.index }}"><img src="{{ g }}" alt=""></button>
+      {% endfor %}
+      {% if spec %}<button class="thumb thumb-3d" type="button" data-view="3d" aria-label="3D view">3D</button>{% endif %}
+    </div>
+    <div class="main-view" id="mainView">
+      {% if gallery %}
+      <div class="zoom" id="zoomBox"><img id="mainImg" src="{{ gallery[0] }}" alt="{{ car.Brand }} {{ car.Car_Name }}"></div>
+      {% else %}
+      <div class="fallback-art">No photo yet</div>
+      {% endif %}
+      {% if spec %}
+      <div class="view-3d" id="view3d" hidden>
+        <model-viewer data-src="{{ url_for('static', filename='models/' ~ spec.file) }}"
+          camera-orbit="-35deg 78deg 100%" field-of-view="30deg" camera-controls disable-zoom
+          interaction-prompt="none" shadow-intensity="0.9" environment-image="neutral" exposure="1.05"
+          alt="{{ car.Car_Name }} 3D model" style="width:100%;height:100%;background:transparent;"></model-viewer>
+      </div>
+      {% endif %}
+    </div>
+    <p class="gallery-hint">Hover a photo to zoom{% if spec %} &middot; switch to 3D to turn the car{% endif %}.</p>
+  </div>
+
+  <aside class="pdp-info">
+    <p class="label">{{ car.Brand }} &middot; {{ car.Category }}</p>
+    <h1>{{ car.Car_Name }}</h1>
+    <div class="pdp-price"><span class="amt">{{ car.Daily_Rate|inr }}</span> <span class="muted">per day</span></div>
+
+    <table class="spec-table">
+      <tr><th>Engine</th><td>{{ car.Engine or '-' }}{% if car.Engine_Sub %} &middot; {{ car.Engine_Sub }}{% endif %}</td></tr>
+      <tr><th>Power</th><td>{{ car.Power or '-' }}</td></tr>
+      <tr><th>Top speed</th><td>{{ car.Top_Speed or '-' }}</td></tr>
+      <tr><th>0-100 km/h</th><td>{{ car.Accel or '-' }}</td></tr>
+      <tr><th>Transmission</th><td>{{ car.Transmission or '-' }}</td></tr>
+    </table>
+
+    <form method="post" class="pdp-form" id="bookForm" data-rate="{{ car.Daily_Rate }}">
+      <input type="hidden" name="start" id="startInput">
+      <input type="hidden" name="end" id="endInput">
+
+      <fieldset class="delivery">
+        <legend class="label">How will you get the car?</legend>
+        <label class="radio-card" style="display:flex;flex-direction:row;align-items:flex-start;gap:12px;font-family:var(--body);font-size:14px;line-height:1.45;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;">
+          <input type="radio" name="delivery" value="pickup" checked style="flex:0 0 16px;width:16px;height:16px;margin:3px 0 0;padding:0;border:0;background:none;accent-color:#d4af37;">
+          <span style="display:block;flex:1 1 auto;min-width:0;overflow-wrap:anywhere;"><b style="display:block;font-weight:600;font-size:15px;margin-bottom:3px;">Pick up from showroom</b><small style="display:block;font-size:12.5px;color:var(--text-muted);line-height:1.5;text-transform:none;letter-spacing:0;">NEXUS Showroom, SG Highway, Bodakdev, Ahmedabad 380054</small></span>
+        </label>
+        <label class="radio-card" style="display:flex;flex-direction:row;align-items:flex-start;gap:12px;font-family:var(--body);font-size:14px;line-height:1.45;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;">
+          <input type="radio" name="delivery" value="delivery" style="flex:0 0 16px;width:16px;height:16px;margin:3px 0 0;padding:0;border:0;background:none;accent-color:#d4af37;">
+          <span style="display:block;flex:1 1 auto;min-width:0;overflow-wrap:anywhere;"><b style="display:block;font-weight:600;font-size:15px;margin-bottom:3px;">Delivery to my area</b><small style="display:block;font-size:12.5px;color:var(--text-muted);line-height:1.5;text-transform:none;letter-spacing:0;">Available in Ahmedabad areas</small></span>
+        </label>
+        <div class="delivery-area" id="deliveryArea" hidden>
+          <select name="area" aria-label="Delivery area">
+            <option value="">Choose your area</option>
+            <optgroup label="Ahmedabad (available)">
+              {% for area in delivery_areas %}<option value="{{ area }}">{{ area }}</option>{% endfor %}
+            </optgroup>
+            <optgroup label="Other cities">
+              <option disabled>Mumbai: coming soon</option>
+              <option disabled>Pune: coming soon</option>
+              <option disabled>Delhi: coming soon</option>
+            </optgroup>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="cal" id="cal" aria-label="Choose dates">
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&lsaquo;</button>
+          <strong id="calTitle"></strong>
+          <button type="button" class="cal-nav" id="calNext" aria-label="Next month">&rsaquo;</button>
+        </div>
+        <div class="cal-week"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="cal-hint" id="calHint">Pick a pick-up date, then a return date.</p>
+      </div>
+
+      <div class="breakdown">
+        <div><span>Price per day</span><strong>{{ car.Daily_Rate|inr }}</strong></div>
+        <div><span id="breakDays">Days</span><strong id="breakSub">-</strong></div>
+        <div class="breakdown-total"><span>Total</span><strong id="total">-</strong></div>
+      </div>
+      <p class="muted small" style="margin:0;">Start and end days both count. Payment is a demo.</p>
+      <button class="btn btn-gold btn-block" id="confirmBtn" type="submit">Confirm booking</button>
+    </form>
+
+    {% if busy %}
+    <div class="busy">
+      <p class="label" style="margin-bottom: 8px;">Already booked</p>
+      <div class="busy-list">
+        {% for b in busy %}<span>{{ b.Start_Date.strftime('%d %b') }} &ndash; {{ b.End_Date.strftime('%d %b') }}</span>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <ul class="perks">
+      <li>Cancel any time from My bookings</li>
+      <li>Payment is a demo, no real charge</li>
+    </ul>
+  </aside>
+</section>
+
+<div class="sticky-buy" aria-hidden="false">
+  <div><span class="muted small">Total</span><strong id="stickyTotal">-</strong></div>
+  <button class="btn btn-gold" type="submit" form="bookForm">Confirm booking</button>
+</div>
+
+{% if similar %}
+<section class="section similar">
+  <p class="eyebrow">Similar cars</p>
+  <h2>You may also like</h2>
+  <div class="grid section-tight">
+    {% for s in similar %}{{ car_card(s, has3d=false) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+  window.NEXUS_BUSY = {{ busy_ranges|tojson }};
+  window.NEXUS_TODAY = "{{ today }}";
+</script>
+<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+<script src="{{ url_for('static', filename='js/calendar.js') }}"></script>
+<script src="{{ url_for('static', filename='js/delivery.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<section class="page-head reveal">
+  <p class="eyebrow">Clients</p>
+  <h1>Customers</h1>
+</section>
+{% if customers %}
+<div class="card table-wrap reveal">
+<table>
+  <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Bookings</th></tr>
+  {% for c in customers %}
+  <tr>
+    <td>#{{ c.Customer_ID }}</td><td>{{ c.Name }}</td><td>{{ c.Email }}</td>
+    <td>{{ c.Phone }}</td><td>{{ c.Bookings }}</td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% else %}
+<p class="muted">No customers yet.</p>
+{% endif %}
+{% endblock %}

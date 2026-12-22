@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth">
+  <div class="reveal">
+    <p class="eyebrow">New customer</p>
+    <h1>Create your <span class="gold-text">account.</span></h1>
+    <p class="muted" style="max-width: 460px; font-size: 17px;">Book cars in a few clicks, track your trips and pay online.</p>
+  </div>
+  <form method="post" class="card form auth-card reveal">
+    <h2 style="font-size: 30px;">Register</h2>
+    <label>Full name <input name="name" required maxlength="100"></label>
+    <label>Email <input type="email" name="email" required maxlength="100"></label>
+    <label>Phone (10 digits) <input name="phone" required pattern="[0-9]{10}"></label>
+    <label>Password (8+ characters) <input type="password" name="password" required minlength="8"></label>
+    <button class="btn btn-gold btn-block magnetic">Create account</button>
+    <p class="muted">Already registered? <a class="gold" href="{{ url_for('login') }}">Log in</a></p>
+  </form>
+</section>
+{% endblock %}

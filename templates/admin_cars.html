@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Manage cars{% endblock %}
+{% block content %}
+<section class="page-head reveal">
+  <p class="eyebrow">Fleet management</p>
+  <h1>Cars</h1>
+  <p>Add a car with its photo and optional 3D model. Choose its collection from the list. Cars with a 3D model can appear in the home hero slider if you tick "Show in hero".</p>
+</section>
+
+<form method="post" action="{{ url_for('admin_add_car') }}" enctype="multipart/form-data" class="card form reveal" style="margin-bottom: 34px;">
+  <h2 style="font-size: 26px;">Add a new car</h2>
+  <div class="row4">
+    <label>Name <input name="car_name" required></label>
+    <label>Brand <input name="brand" required></label>
+    <label>Collection (category)
+      <select name="category" required>
+        {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Rate (₹ per day) <input type="number" name="daily_rate" min="1" step="1" required></label>
+  </div>
+  <div class="grid2">
+    <label>Photo (jpg, png, webp) <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"></label>
+    <label>3D model (.glb, optional) <input type="file" name="model" accept=".glb"></label>
+  </div>
+  <label>Gallery photos for the booking page (select several) <input type="file" name="images" multiple accept=".jpg,.jpeg,.png,.webp"></label>
+  <div class="row4">
+    <label>Engine <input name="engine" placeholder="2.0 Liter"></label>
+    <label>Engine detail <input name="engine_sub" placeholder="Turbo petrol"></label>
+    <label>Power <input name="power" placeholder="150 hp"></label>
+    <label>Top speed <input name="top_speed" placeholder="180 km/h"></label>
+  </div>
+  <div class="row4">
+    <label>0-100 km/h <input name="accel" placeholder="10.5 s"></label>
+    <label>Transmission <input name="transmission" placeholder="6-speed manual"></label>
+    <label>Colour A <input type="color" name="tone_a" value="#1f2a3a"></label>
+    <label>Colour B / ink <span style="display:flex;gap:8px;"><input type="color" name="tone_b" value="#0b0c10"><input type="color" name="tone_ink" value="#ffffff"></span></label>
+  </div>
+  <div class="grid2">
+    <label>Credit author (for 3D models) <input name="credit_author" placeholder="Author name"></label>
+    <label>Credit licence
+      <select name="credit_licence">
+        <option value="">None</option>
+        {% for l in licences %}<option value="{{ l }}">{{ l }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Credit link <input name="credit_url" placeholder="https://..."></label>
+    <label style="align-self: end;"><span style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);"><input type="checkbox" name="show_in_hero" value="1" style="width:auto;"> Show in home hero slider (needs a 3D model)</span></label>
+  </div>
+  <div class="row4">
+    <label>Hero order <input type="number" name="hero_order" min="1" value="10"></label>
+  </div>
+  <button class="btn btn-gold btn-small" style="justify-self: start;">Add car</button>
+</form>
+
+<h2 style="font-size: 26px; margin-bottom: 14px;">Current cars</h2>
+{% for c in cars %}
+<form method="post" action="{{ url_for('admin_update_car', car_id=c.Car_ID) }}" enctype="multipart/form-data" class="card car-row reveal" style="grid-template-columns: 1.4fr 1fr 1fr 1fr; margin-bottom: 14px;">
+  <div>
+    <h3 style="font-size: 22px;">{{ c.Car_Name }}</h3>
+    <p class="muted small">{{ c.Brand }} &middot; {{ c.Category }}
+      {% if c.Model_File %}&middot; 3D model{% endif %}
+      {% if c.Image_URL %}&middot; photo{% endif %}
+      {% if c.Show_In_Hero and c.Model_File %}&middot; in hero{% endif %}
+    </p>
+  </div>
+  <label>Rate (₹ per day)
+    <input type="number" name="daily_rate" min="1" step="1" value="{{ '%.0f'|format(c.Daily_Rate) }}">
+  </label>
+  <label>Collection
+    <select name="category">
+      {% for cat in categories %}<option value="{{ cat }}" {% if cat == c.Category %}selected{% endif %}>{{ cat }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Visible
+    <select name="active">
+      <option value="1" {% if c.Is_Active %}selected{% endif %}>Yes</option>
+      <option value="0" {% if not c.Is_Active %}selected{% endif %}>No (hidden)</option>
+    </select>
+  </label>
+  <div class="grid2" style="grid-column: 1 / -1;">
+    <label>Replace photo <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"></label>
+    <label>Replace 3D model (.glb) <input type="file" name="model" accept=".glb"></label>
+    <label>Add gallery photos <input type="file" name="images" multiple accept=".jpg,.jpeg,.png,.webp"></label>
+  </div>
+  <div style="grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+    <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);"><input type="checkbox" name="show_in_hero" value="1" style="width:auto;" {% if c.Show_In_Hero %}checked{% endif %}> Show in hero slider</label>
+    <label style="display:flex;gap:8px;align-items:center;">Hero order <input type="number" name="hero_order" min="1" value="{{ c.Hero_Order or 10 }}" style="width: 90px;"></label>
+    <button class="btn btn-small">Save</button>
+  </div>
+</form>
+
+<div class="card reveal" style="grid-column: 1 / -1; display: grid; gap: 14px; margin: -4px 0 4px;">
+  <p class="label">Configurator: colours and wheels for {{ c.Car_Name }}</p>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    {% for o in options.get(c.Car_ID, []) %}
+    <form method="post" action="{{ url_for('admin_delete_option', option_id=o.Option_ID) }}" style="margin:0;display:inline-flex;">
+      <span class="badge" style="display:inline-flex;align-items:center;gap:8px;padding:6px 10px;">
+        {% if o.Kind == 'colour' %}<i style="width:14px;height:14px;border-radius:50%;background:{{ o.Hex }};display:inline-block;border:1px solid var(--line);"></i>{% endif %}
+        {{ o.Name }}{% if o.Add_Price %} (+{{ o.Add_Price|inr }}){% endif %}
+        <button class="btn-ghost btn-small" style="padding:2px 8px;" aria-label="Remove">&times;</button>
+      </span>
+    </form>
+    {% else %}
+    <p class="muted small" style="margin:0;">No colours or wheels yet. The configurator will show "Standard" only.</p>
+    {% endfor %}
+  </div>
+  <form method="post" action="{{ url_for('admin_add_option', car_id=c.Car_ID) }}" class="row4" style="align-items: end;">
+    <label>Type
+      <select name="kind"><option value="colour">Colour</option><option value="wheel">Wheel</option></select>
+    </label>
+    <label>Name <input name="name" placeholder="Racing red"></label>
+    <label>Colour <input type="color" name="hex" value="#b4212a"></label>
+    <label>Add-on per day (₹) <input type="number" name="add_price" min="0" step="50" value="0"></label>
+    <button class="btn btn-small" style="grid-column: 1 / -1; justify-self: start;">Add option</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

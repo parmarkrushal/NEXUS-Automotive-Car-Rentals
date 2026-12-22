@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Services{% endblock %}
+{% block content %}
+<section class="page-hero reveal">
+  <p class="eyebrow" style="justify-content: center;">Services</p>
+  <h1>Everything for your <span class="gold-text">drive.</span></h1>
+  <p>Pick up or get delivery in Ahmedabad, add a driver or an airport pick-up, and drive with clear terms. Prices shown are sample values for this demo.</p>
+</section>
+
+<section class="section svc-block">
+  <p class="eyebrow reveal">Core rental</p>
+  <h2 class="reveal">Included in every booking</h2>
+  <div class="svc-grid">
+    <article class="card svc reveal" style="--i: 0;">
+      <span class="svc-tag">Showroom</span>
+      <h3>Pick up from our showroom</h3>
+      <p class="muted">Collect your car at NEXUS Showroom, SG Highway, Bodakdev, Ahmedabad. Open 9 AM to 7 PM, Monday to Saturday.</p>
+    </article>
+    <article class="card svc reveal" style="--i: 1;">
+      <span class="svc-tag">Delivery</span>
+      <h3>Delivered to your area</h3>
+      <p class="muted">Free delivery to Satellite, Bodakdev, Vastrapur and Navrangpura. Other cities are coming soon.</p>
+    </article>
+    <article class="card svc reveal" style="--i: 2;">
+      <span class="svc-tag">Flexible</span>
+      <h3>Change your dates</h3>
+      <p class="muted">Extend your booking or return early. Changes are free up to 24 hours before pick-up.</p>
+    </article>
+    <article class="card svc reveal" style="--i: 3;">
+      <span class="svc-tag">Terms</span>
+      <h3>Fuel and kilometres</h3>
+      <p class="muted">Return the car with the same fuel you received. A daily kilometre limit applies, and extra kilometres are charged per km.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section svc-block">
+  <p class="eyebrow reveal">Add-ons</p>
+  <h2 class="reveal">Add what you need</h2>
+  <div class="svc-grid">
+    <article class="card svc reveal" style="--i: 0;">
+      <span class="svc-price">from &#8377;1,500 / day</span>
+      <h3>Professional driver</h3>
+      <p class="muted">A trained, verified driver for city trips, weddings or long drives.</p>
+    </article>
+    <article class="card svc reveal" style="--i: 1;">
+      <span class="svc-price">&#8377;800 one way</span>
+      <h3>Airport pick-up</h3>
+      <p class="muted">Car waiting for you at Sardar Vallabhbhai Patel International Airport (SVPI), Ahmedabad.</p>
+    </article>
+    <article class="card svc reveal" style="--i: 2;">
+      <span class="svc-price">&#8377;300 / day</span>
+      <h3>Child seat</h3>
+      <p class="muted">Safety seat fitted and checked before you leave.</p>
+    </article>
+    <article class="card svc reveal" style="--i: 3;">
+      <span class="svc-price">On request</span>
+      <h3>Event package</h3>
+      <p class="muted">Decorated car and driver for weddings and functions. Ask our team for a quote.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section svc-block">
+  <p class="eyebrow reveal">Trust</p>
+  <h2 class="reveal">Clear, safe and on time</h2>
+  <div class="svc-grid svc-grid-4">
+    <article class="card svc reveal" style="--i: 0;"><div class="num">01</div><h3>Verified documents</h3><p class="muted">Driving licence and ID are checked before handover.</p></article>
+    <article class="card svc reveal" style="--i: 1;"><div class="num">02</div><h3>Clean car guarantee</h3><p class="muted">Every car is cleaned and checked before you collect it.</p></article>
+    <article class="card svc reveal" style="--i: 2;"><div class="num">03</div><h3>Transparent pricing</h3><p class="muted">The total shows every charge before you confirm.</p></article>
+    <article class="card svc reveal" style="--i: 3;"><div class="num">04</div><h3>24/7 helpline</h3><p class="muted">Breakdown or question? Call +91 6355260000 any time.</p></article>
+  </div>
+</section>
+
+<section class="section svc-block">
+  <p class="eyebrow reveal">How it works</p>
+  <h2 class="reveal">Three steps</h2>
+  <div class="steps-row">
+    <div class="step card reveal" style="--i: 0;"><span class="step-no">1</span><h3>Choose</h3><p class="muted">Pick your car and dates. The calendar shows what is free.</p></div>
+    <div class="step card reveal" style="--i: 1;"><span class="step-no">2</span><h3>Confirm</h3><p class="muted">Pick up from the showroom or choose delivery, then confirm.</p></div>
+    <div class="step card reveal" style="--i: 2;"><span class="step-no">3</span><h3>Drive</h3><p class="muted">Collect your car, or it arrives at your door. Enjoy the ride.</p></div>
+  </div>
+</section>
+
+<section class="section svc-block">
+  <p class="eyebrow reveal">Questions</p>
+  <h2 class="reveal">Frequently asked</h2>
+  <div class="faq reveal">
+    <details><summary>Do I need to pay a deposit?</summary><p class="muted">This is a demo, so no real payment is taken. A real deposit would be shown here before you confirm.</p></details>
+    <details><summary>Can I cancel my booking?</summary><p class="muted">Yes. Cancel from My bookings. Paid bookings are marked as refunded in this demo.</p></details>
+    <details><summary>Where is delivery available?</summary><p class="muted">Right now in four Ahmedabad areas: Satellite, Bodakdev, Vastrapur and Navrangpura. Other cities are coming soon.</p></details>
+    <details><summary>Is the driver included in the price?</summary><p class="muted">No. The driver is an add-on, charged per day.</p></details>
+  </div>
+</section>
+
+<section class="section svc-cta reveal">
+  <h2>Ready when you are.</h2>
+  <p class="muted">Choose a car and book in a few clicks, or talk to our team.</p>
+  <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px;">
+    <a class="btn btn-gold" href="{{ url_for('fleet') }}">Browse the fleet</a>
+    <a class="btn btn-outline-gold" href="{{ url_for('contact') }}">Contact us</a>
+  </div>
+</section>
+{% endblock %}
